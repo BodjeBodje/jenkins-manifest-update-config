@@ -17,7 +17,7 @@ pipeline {
         stage('Login & Add & Commit & Push') {
             steps {
                 sh 'git config --global user.email bouriahdiallo93@gmail.com'
-                sh 'git config --global user.name BodjeBodje'
+                sh 'git config --global user.name "BodjeBodje"'
                 
                 sh 'git add deployment.yml'
                 sh "git commit -m 'update image tag $IMAGE_TAG'"
