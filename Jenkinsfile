@@ -10,7 +10,7 @@ pipeline {
             steps {
                 // sh 'echo ${IMAGE_TAG}'
                 sh 'cat deployment.yml'
-                sh "sed 's/jenkins-demo.*/jenkins-demo:$IMAGE_TAG/g' deployment.yml"
+                sh "sed -i 's/jenkins-demo.*/jenkins-demo:$IMAGE_TAG/g' deployment.yml"
                 sh 'cat deployment.yml'
             }
         }
