@@ -14,7 +14,7 @@ pipeline {
                 sh 'cat deployment.yml'
             }
         }
-        stage('Update image build') {
+        stage('Login & Add & Commit & Push') {
             steps {
                 sh 'git config --global user.email bouriahdiallo93@gmail.com'
                 sh 'git config --global user.name BodjeBodje'
@@ -23,7 +23,7 @@ pipeline {
                 sh "git commit -m 'update image tag $IMAGE_TAG'"
                 withCredentials([usernamePassword(credentialsId: 'github', passwordVariable: 'pwd', usernameVariable: 'uname')]) {
                     sh 'git push https://$uname:$pwd@github.com/BodjeBodje/jenkins-manifest-update-config.git main'
-}
+                }
             }
         }
         stage('Cleaning Workspace') {
