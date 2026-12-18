@@ -6,6 +6,7 @@ pipeline {
     // }
     parameters {
         string(name: 'IMAGE_TAG', defaultValue: '', description: 'Docker image tag')
+    }
 
     stages {
         stage('Update image build') {
