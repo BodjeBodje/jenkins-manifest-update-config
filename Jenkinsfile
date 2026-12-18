@@ -14,7 +14,7 @@ pipeline {
                 sh 'cat deployment.yml'
             }
         }
-        stage('Login & Add & Commit & Push') {
+        stage('Login & Add & Commit & Push ') {
             steps {
                 sh 'git config --global user.email bouriahdiallo93@gmail.com'
                 sh 'git config --global user.name "BodjeBodje"'
