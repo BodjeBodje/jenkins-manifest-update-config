@@ -1,16 +1,18 @@
 
 pipeline {
     agent any
-    environment {
-        IMAGE_TAG = "$BUILD_NUMBER"
-    }
+    // environment {
+    //     IMAGE_TAG = "$BUILD_NUMBER"
+    // }
+    parameters {
+        string(name: 'IMAGE_TAG', defaultValue: '', description: 'Docker image tag')
 
     stages {
         stage('Update image build') {
             steps {
-                // sh 'echo ${IMAGE_TAG}'
+                sh 'echo ${IMAGE_TAG}'
                 sh 'cat deployment.yml'
-                sh "sed -i 's/jenkins-demo.*/jenkins-demo:$IMAGE_TAG/g' deployment.yml"
+                sh "sed -i 's/jenkins-demo.*/jenkins-demo:${IMAGE_TAG}/g' deployment.yml"
                 sh 'cat deployment.yml'
             }
         }
