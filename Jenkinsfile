@@ -22,7 +22,25 @@ pipeline {
                 sh 'git add deployment.yml'
                 sh "git commit -m 'update image tag $IMAGE_TAG'"
                 withCredentials([usernamePassword(credentialsId: 'github', passwordVariable: 'pwd', usernameVariable: 'uname')]) {
-                    sh 'git push https://$uname:$pwd@github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main'
+                    sh '''
+                        set +x
+        
+                        export GIT_ASKPASS=$(mktemp)
+                        trap 'rm -f "$GIT_ASKPASS"' EXIT
+        
+                        cat > "$GIT_ASKPASS" <<'EOF'
+
+                        #!/bin/sh
+        case "$1" in
+            *Username*) printf '%s\\n' "$GIT_USERNAME" ;;
+            *Password*) printf '%s\\n' "$GIT_PASSWORD" ;;
+        esac
+        EOF
+                    chmod +x "$GIT_ASKPASS"
+                    export GIT_TERMINAL_PROMPT=0
+
+                    // sh 'git push https://$uname:$pwd@github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main'
+                   git push https://$uname:$pwd@github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main '''
                 }
             }
         }
