@@ -2,7 +2,7 @@
 pipeline {
     agent any
     environment {
-        IMAGE_NAME = "amadou11/jenkins-demo"
+        IMAGE_TAG = "$BUILD_NUMBER"
     }
 
     stages {
