@@ -1,9 +1,9 @@
 
 pipeline {
     agent any
-    // environment {
-    //     IMAGE_NAME = "amadou11/jenkins-demo"
-    // }
+    environment {
+        IMAGE_NAME = "amadou11/jenkins-demo"
+    }
 
     stages {
         stage('Update image build') {
