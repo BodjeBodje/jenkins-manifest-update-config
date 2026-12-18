@@ -113,12 +113,12 @@ pipeline {
                         trap 'rm -f "$GIT_ASKPASS"' EXIT
 
                         cat > "$GIT_ASKPASS" <<'EOF'
-#!/bin/sh
-case "$1" in
-    *Username*) printf '%s\\n' "$uname" ;;
-    *Password*) printf '%s\\n' "$pwd" ;;
-esac
-EOF
+  #!/bin/sh
+  case "$1" in
+      *Username*) printf '%s\\n' "$uname" ;;
+      *Password*) printf '%s\\n' "$pwd" ;;
+  esac
+  EOF
 
                         chmod +x "$GIT_ASKPASS"
                         export GIT_TERMINAL_PROMPT=0
