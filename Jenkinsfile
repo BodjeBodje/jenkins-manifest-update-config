@@ -9,7 +9,7 @@ pipeline {
         stage('Build') {
             steps {
                 sh 'echo ${IMAGE_TAG}'
-                // sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
+                sh "sed 's/jenkins-demo.*/jenkins-demo:39/g' deployment.yml"
             }
         }
         stage('Cleaning Workspace') {
