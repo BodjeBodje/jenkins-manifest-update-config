@@ -32,8 +32,8 @@ pipeline {
 
                         #!/bin/sh
         case "$1" in
-            *Username*) printf '%s\\n' "$GIT_USERNAME" ;;
-            *Password*) printf '%s\\n' "$GIT_PASSWORD" ;;
+            *Username*) printf '%s\\n' "$uname" ;;
+            *Password*) printf '%s\\n' "$pwd" ;;
         esac
         EOF
                     chmod +x "$GIT_ASKPASS"
