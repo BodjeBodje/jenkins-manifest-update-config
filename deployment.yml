@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: client
-        image: amadou11/jenkins-demo:30
+        image: amadou11/jenkins-demo:$IMAGE_TAG
         resources:
           limits:
             memory: "128Mi"
