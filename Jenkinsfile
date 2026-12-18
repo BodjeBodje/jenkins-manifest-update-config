@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo '${IMAGE_TAG}'
+                sh 'echo ${IMAGE_TAG}'
                 // sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
             }
         }
