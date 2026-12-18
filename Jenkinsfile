@@ -21,6 +21,9 @@ pipeline {
                 
                 sh 'git add deployment.yml'
                 sh 'git commit -m "update image tag ${IMAGE_TAG}'"
+                withCredentials([usernamePassword(credentialsId: 'github', passwordVariable: 'pwd', usernameVariable: 'uname')]) {
+                    sh 'git push https://$uname:$pwd@github.com/BodjeBodje/jenkins-manifest-update-config.git main'
+}
             }
         }
         stage('Cleaning Workspace') {
