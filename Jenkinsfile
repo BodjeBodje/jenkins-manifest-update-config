@@ -80,7 +80,7 @@ pipeline {
                     echo "Before update:"
                     cat deployment.yml
 
-                    sed -i "s|image: amadou11/jenkins-demo:.*|image: amadou11/jenkins-demo:${IMAGE_TAG}|" deployment.yml
+                    sed -i "s|image: amadou11/jenkins-demo:.*|image: amadou11/jenkins-demo:$IMAGE_TAG|" deployment.yml
 
                     echo "After update:"
                     cat deployment.yml
