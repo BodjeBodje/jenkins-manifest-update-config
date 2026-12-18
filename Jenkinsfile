@@ -8,8 +8,10 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'echo ${IMAGE_TAG}'
+                // sh 'echo ${IMAGE_TAG}'
+                sh 'cat deployment.yml'
                 sh "sed 's/jenkins-demo.*/jenkins-demo:39/g' deployment.yml"
+                sh 'deployment.yml'
             }
         }
         stage('Cleaning Workspace') {
