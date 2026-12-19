@@ -119,38 +119,26 @@ pipeline {
         )
     ]) {
         sh '''
-            set -e
             set +x
+        set -e
 
-            echo "Preparing GitHub authentication..."
+        export GIT_ASKPASS="$(mktemp)"
+        trap 'rm -f "$GIT_ASKPASS"' EXIT
 
-            export GIT_ASKPASS="$(mktemp)"
-            trap 'rm -f "$GIT_ASKPASS"' EXIT
-
-            cat > "$GIT_ASKPASS" <<'EOF'
-
+        cat > "$GIT_ASKPASS" <<'EOF'
 #!/bin/sh
 case "$1" in
-Username) printf '%s\n' "$uname" ;;
-Password) printf '%s\n' "$pwd" ;;
+    *Username*) printf '%s\\n' "$uname" ;;
+    *Password*) printf '%s\\n' "$pwd" ;;
 esac
 EOF
 
-            chmod +x "$GIT_ASKPASS"
-            export GIT_TERMINAL_PROMPT=0
+        chmod +x "$GIT_ASKPASS"
+        export GIT_TERMINAL_PROMPT=0
 
-            echo "Local commit:"
-            git log -1 --oneline
+        git push https://github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main
 
-            echo "Pushing to GitHub..."
-
-            git push https://github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main
-
-            echo "GitHub push successful!"
-
-            echo "Verifying remote commit..."
-
-            git ls-remote https://github.com/BodjeBodje/jenkins-manifest-update-config.git refs/heads/main
+        echo "GitHub push successful!"
         '''
                 }
             }
