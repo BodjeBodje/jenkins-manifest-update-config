@@ -139,7 +139,7 @@ pipeline {
                         
                         echo "Local commit:"
                         git log -1 --oneline
-                        
+                        echo "git push"
                         git push https://$uname:$pwd@github.com/$uname/jenkins-manifest-update-config.git HEAD:main
                     '''
                 }
