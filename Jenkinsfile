@@ -134,6 +134,12 @@ pipeline {
                         chmod +x "$GIT_ASKPASS"
                         export GIT_TERMINAL_PROMPT=0
 
+                        echo "Remote repository:"
+                        git remote -v
+                        
+                        echo "Local commit:"
+                        git log -1 --oneline
+                        
                         git push https://github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main
                     '''
                 }
