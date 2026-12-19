@@ -103,8 +103,9 @@ pipeline {
                 sh '''
                     git config user.email "bouriahdiallo93@gmail.com"
                     git config user.name "BodjeBodje"
-                    git diff --cached
+                    
                     git add deployment.yml
+                    git diff --cached
                     git commit -m "Update image tag ${IMAGE_TAG}"
                 '''
 
