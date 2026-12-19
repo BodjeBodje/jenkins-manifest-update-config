@@ -101,14 +101,14 @@ pipeline {
         stage('Login & Add & Commit & Push') {
             steps {
                 sh '''
-set -e
+                  set -e
 
-        git config user.email "bouriahdiallo93@gmail.com"
-        git config user.name "BodjeBodje"
-
-        git add deployment.yml
-
-        git commit -m "Update image tag ${IMAGE_TAG}"
+                  git config user.email "bouriahdiallo93@gmail.com"
+                  git config user.name "BodjeBodje"
+          
+                  git add deployment.yml
+          
+                  git commit -m "Update image tag ${IMAGE_TAG}"
     '''
 
     withCredentials([
