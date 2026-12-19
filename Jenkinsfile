@@ -79,11 +79,21 @@ pipeline {
 
                     echo "Before update:"
                     cat deployment.yml
+                    echo "Current directory:"
+                    pwd
+        
+                    echo "Git status before commit:"
+                    git status
+        
+                    echo "Checking modified deployment:"
+                    grep "image:" deployment.yml
 
                     sed -i "s|image: amadou11/jenkins-demo:.*|image: amadou11/jenkins-demo:$IMAGE_TAG|" deployment.yml
 
                     echo "After update:"
                     cat deployment.yml
+                    echo "Git status after add:"
+                    git status
                 '''
             }
         }
