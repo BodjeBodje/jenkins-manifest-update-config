@@ -101,47 +101,57 @@ pipeline {
         stage('Login & Add & Commit & Push') {
             steps {
                 sh '''
-                    git config user.email "bouriahdiallo93@gmail.com"
-                    git config user.name "BodjeBodje"
-                    
-                    git add deployment.yml
-                    git diff --cached
-                    git commit -m "Update image tag ${IMAGE_TAG}"
-                '''
+set -e
 
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'github',
-                        usernameVariable: 'uname',
-                        passwordVariable: 'pwd'
-                    )
-                ]) {
-                    sh '''
-                        set +x
-                        set -e
+        git config user.email "bouriahdiallo93@gmail.com"
+        git config user.name "BodjeBodje"
 
-                        export GIT_ASKPASS="$(mktemp)"
-                        trap 'rm -f "$GIT_ASKPASS"' EXIT
+        git add deployment.yml
 
-                        cat > "$GIT_ASKPASS" <<'EOF'
-  #!/bin/sh
-  case "$1" in
-      *Username*) printf '%s\\n' "$uname" ;;
-      *Password*) printf '%s\\n' "$pwd" ;;
-  esac
-  EOF
+        git commit -m "Update image tag ${IMAGE_TAG}"
+    '''
 
-                        chmod +x "$GIT_ASKPASS"
-                        export GIT_TERMINAL_PROMPT=0
+    withCredentials([
+        usernamePassword(
+            credentialsId: 'github',
+            usernameVariable: 'uname',
+            passwordVariable: 'pwd'
+        )
+    ]) {
+        sh '''
+            set -e
+            set +x
 
-                        echo "Remote repository:"
-                        git remote -v
-                        
-                        echo "Local commit:"
-                        git log -1 --oneline
-                        echo "git push"
-                        git push https://$uname:$pwd@github.com/$uname/jenkins-manifest-update-config.git HEAD:main
-                    '''
+            echo "Preparing GitHub authentication..."
+
+            export GIT_ASKPASS="$(mktemp)"
+            trap 'rm -f "$GIT_ASKPASS"' EXIT
+
+            cat > "$GIT_ASKPASS" <<'EOF'
+
+#!/bin/sh
+case "$1" in
+Username) printf '%s\n' "$uname" ;;
+Password) printf '%s\n' "$pwd" ;;
+esac
+EOF
+
+            chmod +x "$GIT_ASKPASS"
+            export GIT_TERMINAL_PROMPT=0
+
+            echo "Local commit:"
+            git log -1 --oneline
+
+            echo "Pushing to GitHub..."
+
+            git push https://github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main
+
+            echo "GitHub push successful!"
+
+            echo "Verifying remote commit..."
+
+            git ls-remote https://github.com/BodjeBodje/jenkins-manifest-update-config.git refs/heads/main
+        '''
                 }
             }
         }
